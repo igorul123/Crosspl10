@@ -1,0 +1,150 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(PolyclinicApp());
+}
+
+class PolyclinicApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Поліклініка',
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.blue,
+      ),
+      home: ArtistListScreen(),
+    );
+  }
+}
+
+class Artist {
+  final String name;
+  final String description;
+  final String imageUrl;
+
+  Artist({
+    required this.name,
+    required this.description,
+    required this.imageUrl,
+  });
+}
+
+class ArtistListScreen extends StatelessWidget {
+  ArtistListScreen({Key? key}) : super(key: key);
+
+  final List<Artist> artists = [
+    Artist(
+      name: 'Леонардо да Вінчі',
+      description: 'Італійський художник і винахідник епохи Відродження.',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/6/6f/Leonardo_da_Vinci_-_presumed_self-portrait.jpg',
+    ),
+    Artist(
+      name: 'Вінсент ван Гог',
+      description: 'Нідерландський художник, представник постімпресіонізму.',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/3/38/Vincent_van_Gogh_-_Self-Portrait_-_1889.jpg',
+    ),
+    Artist(
+      name: 'Пабло Пікассо',
+      description: 'Іспанський художник, засновник кубізму.',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/9/9f/Pablo_picasso_1.jpg',
+    ),
+    Artist(
+      name: 'Клод Моне',
+      description: 'Французький художник, один із засновників імпресіонізму.',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/6/63/Claude_Monet_1899_Nadar_crop.jpg',
+    ),
+    Artist(
+      name: 'Сальвадор Далі',
+      description: 'Іспанський художник, представник сюрреалізму.',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/6/6e/Salvador_Dali_1939.jpg',
+    ),
+    Artist(
+      name: 'Рембрандт',
+      description: 'Нідерландський художник і гравер епохи бароко.',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/4/4c/Rembrandt_van_Rijn_-_Self-Portrait_-_1660.jpg',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Поліклініка'),
+        centerTitle: true,
+      ),
+      body: ListView.builder(
+        itemCount: artists.length,
+        itemBuilder: (context, index) {
+          final artist = artists[index];
+
+          return Card(
+            margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundImage: NetworkImage(artist.imageUrl),
+              ),
+              title: Text(artist.name),
+              subtitle: Text(artist.description),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        ArtistDetailScreen(artist: artist),
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class ArtistDetailScreen extends StatelessWidget {
+  final Artist artist;
+
+  ArtistDetailScreen({Key? key, required this.artist}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(artist.name),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Image.network(
+              artist.imageUrl,
+              height: 250,
+              fit: BoxFit.cover,
+            ),
+            const SizedBox(height: 20),
+            Text(
+              artist.name,
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              artist.description,
+              style: const TextStyle(fontSize: 16),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
